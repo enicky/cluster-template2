@@ -2,21 +2,21 @@ fullnameOverride: argocd
 configs:
   secret:
     argocdServerAdminPassword: $2a$10$pLQyvYhQqYnVcFoZgdNFtO/iB8i1mi3j0ajcPm44ArqEJsBXRWun6%
-    argocdServerAdminPasswordMtime: 2026-11-29T10:06:44
+    argocdServerAdminPasswordMtime: 2026-11-29T11:15:32
     githubSecret: 7799272cf6020db47885bdf60218700b
 sops:
   age:
     - recipient: age1086gtxn8l9dh0t2y0nu5ye0hczjyjc7q5tengjcf8lkynlta653sapg96f
       enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBZQWxFNEJRNW9Bd3RZaXpu
-        MnJSdnp0aERtbGtNMVhyRm5tK2NFdWR5Z0VzCkNHZzZTZ1ZmdzY5Q3RXV1Y0NkhY
-        RmdiektMbndRMHZzWEp0WjJhcEo4Mm8KLS0tIEg1NmdiQ0IvQmpNblBQaHlHbk1E
-        VyswblMxSlVkUi9iVWl0M2UyRG5Vb2cKxxRaNC0oVo2elsSCzW4eyyzCT+C9sLpF
-        azIJ3vgcuQ1zt3mnSZM3xPbFzFgIdI46wRcm6P6V1HY7wb1zVGuL3A==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB1S0RqRGhwNW80eHRSQXJ4
+        OW9vTElsRDdOc1RnRmJHcDFVczlvMU9pWVg4CmNDQkF6OTRXOXY4dm9Ed3p1dnR2
+        TTB3MWozSUovM25PVThhK1lXL0xxNUkKLS0tIGE4NDRKY1ZRTHlCeHFxczVUbFZp
+        UHhuV09rQzRYZE84ejlEZFY3VVVwWDgKVXRkBv7ZtRvwNsdjnfh9R45xIyVdornx
+        pLk/wTm3f4zeKG+JvgLXdLsLkEedg4SARcNL4uI+NYNzSs00PObV4w==
         -----END AGE ENCRYPTED FILE-----
-  lastmodified: "2026-11-29T09:06:47Z"
-  mac: ENC[AES256_GCM,data:bnxzGSytEbeCZMeRCJ/XfxX2o4CrnNRicmuXKQUhC8o8QkpCKtLUe2DZNiQx4vN77iFuRGgclqJJRVzCT0t+0zyiu+MwPR5is2saJB4lw+vkUq1VKjiYfW4HRA1rLhfUGoyPsxKV3i2a8HvoSL0eh7WwSYPrvd+XO+/BCigNVxw=,iv:5hfKZDJu37VTx0E5AgG0+iKeWoaj/HsS07h7mG5I5iM=,tag:EHMqMp2kxnxgqT8xzIE0sw==,type:str]
+  lastmodified: "2026-11-29T10:15:34Z"
+  mac: ENC[AES256_GCM,data:VRPZAx8HbLTmjp+Z0EjfDyRGGDxDvW/NfH1kTf17Jh2TY6+FKdtWNMaxOrCSXN0egTG+chnMs0zCBOpherUewNucqZjL+5TBxfVqjMQuBlRR4zVxw/hxeD9wvxrp4iEITVYPDgJYcWy7uGTakFbzgvIkyM/MUn9u3Pee+vz9xkY=,iv:5xzONROGKLs0t0IgcXLa5oRGFq80Jcbvw2PTVJpe82Q=,tag:yBRCscBntlctUznqHFgNYQ==,type:str]
   encrypted_regex: ^(data|stringData)$
   mac_only_encrypted: true
   version: 3.12.1

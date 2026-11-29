@@ -60,36 +60,37 @@ bootstrap_apps:
     image: "{{ VESTABOARD_IMAGE }}"
 
   avserver:
+    # This mock image is not published to the production ACR.
     image: "immersiveroom.azurecr.io/immersive-room/avserver-mock:latest"
 
   web_dashboard:
-    image: "immersiveroom.azurecr.io/immersive-room/web-dashboard:latest"
+    image: "acrimmersiveroomprod.azurecr.io/immersive-room/web-dashboard:20261129.1"
 
   broker:
-    image: "immersiveroom.azurecr.io/immersive-room/broker:latest"
+    image: "acrimmersiveroomprod.azurecr.io/immersive-room/broker:20261129.1"
 
   applications:
-    image: "immersiveroom.azurecr.io/immersive-room/applications-mcp:20261111.1"
+    image: "acrimmersiveroomprod.azurecr.io/immersive-room/applications-mcp:20261129.1"
 
   av_mcp:
-    image: "immersiveroom.azurecr.io/immersive-room/av-mcp:20261111.1"
+    image: "acrimmersiveroomprod.azurecr.io/immersive-room/av-mcp:20261129.1"
 
   audio_mcp:
-    image: "immersiveroom.azurecr.io/immersive-room/audio-mcp:20261111.1"
+    image: "acrimmersiveroomprod.azurecr.io/immersive-room/audio-mcp:20261129.1"
 
   display_mcp:
-    image: "immersiveroom.azurecr.io/immersive-room/display-mcp:20261111.1"
+    image: "acrimmersiveroomprod.azurecr.io/immersive-room/display-mcp:20261129.1"
 
   vestaboard_mcp:
-    image: "immersiveroom.azurecr.io/immersive-room/vestaboard-mcp:20261111.1"
+    image: "acrimmersiveroomprod.azurecr.io/immersive-room/vestaboard-mcp:20261129.1"
 
   image_services_mcp:
-    image: "immersiveroom.azurecr.io/immersive-room/image-services-mcp:20261111.1"
+    image: "acrimmersiveroomprod.azurecr.io/immersive-room/image-services-mcp:20261129.1"
 
   room_mailbox_mcp:
-    image: "immersiveroom.azurecr.io/immersive-room/roommailbox-mcp:20261111.1"
+    image: "acrimmersiveroomprod.azurecr.io/immersive-room/roommailbox-mcp:20261129.1"
   management:
-    image: "immersiveroom.azurecr.io/immersive-room/management-mcp:latest"  #
+    image: "acrimmersiveroomprod.azurecr.io/immersive-room/management-mcp:20261129.1"
     storage_account_name: "{{ MANAGEMENT_STORAGE_ACCOUNT_NAME }}"
     MCP_TOKEN: #{ bootstrap_apps.management.database.mcp_token }#
     MANAGEMENT_API_TOKEN: #{ bootstrap_apps.management.database.management_api_token }#
