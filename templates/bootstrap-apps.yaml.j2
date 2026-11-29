@@ -60,8 +60,7 @@ bootstrap_apps:
     image: "{{ VESTABOARD_IMAGE }}"
 
   avserver:
-    # This mock image is not published to the production ACR.
-    image: "immersiveroom.azurecr.io/immersive-room/avserver-mock:latest"
+    image: "acrimmersiveroomprod.azurecr.io/immersive-room/avserver-mock:latest"
 
   web_dashboard:
     image: "acrimmersiveroomprod.azurecr.io/immersive-room/web-dashboard:20261129.1"
