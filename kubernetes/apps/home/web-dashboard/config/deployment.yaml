@@ -23,7 +23,7 @@ spec:
         kubernetes.io/arch: arm64
       containers:
         - name: web-dashboard
-          image: acrimmersiveroomprod.azurecr.io/immersive-room/web-dashboard:20261129.1
+          image: acrimmersiveroomprod.azurecr.io/immersive-room/web-dashboard:20261129.2
           imagePullPolicy: Always
           ports:
             - name: http

@@ -49,6 +49,31 @@ spec:
                 secretKeyRef:
                   name: jetson-agent
                   key: DASHBOARD_AUTH_TOKEN
+            - name: OFFLINE_SUMMARY_WORKFLOW_UUID
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: OFFLINE_SUMMARY_WORKFLOW_UUID
+            - name: STRIIDE_CHAT_BASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: STRIIDE_CHAT_BASE_URL
+            - name: STRIIDE_CHAT_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: STRIIDE_CHAT_API_KEY
+            - name: STRIIDE_CHAT_BEARER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: STRIIDE_CHAT_BEARER_TOKEN
+            - name: STRIIDE_CHAT_WORKFLOW_UUID
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: STRIIDE_CHAT_WORKFLOW_UUID
             - name: STRIIDE_VOICE_URL
               valueFrom:
                 secretKeyRef:
@@ -71,6 +96,18 @@ spec:
               value: jetson-agent-rk1
             - name: OFFLINE_RECORDING_SOURCE
               value: audio_bridge
+            - name: OFFLINE_TRANSCRIPTION_BACKEND
+              value: #{ bootstrap_apps.jetson_agent.offline_transcription_backend | default('faster-whisper', true) | tojson }#
+            - name: OFFLINE_TRANSCRIPTION_MODEL
+              value: #{ bootstrap_apps.jetson_agent.offline_transcription_model | default('nvidia/parakeet-tdt-0.6b-v3' if bootstrap_apps.jetson_agent.offline_transcription_backend == 'parakeet-nemo' else 'small', true) | tojson }#
+            - name: OFFLINE_TRANSCRIPTION_DEVICE
+              value: #{ bootstrap_apps.jetson_agent.offline_transcription_device | default('cpu', true) | tojson }#
+            - name: OFFLINE_TRANSCRIPTION_COMPUTE_TYPE
+              value: #{ bootstrap_apps.jetson_agent.offline_transcription_compute_type | default('int8', true) | tojson }#
+            - name: OFFLINE_TRANSCRIPTION_CPU_THREADS
+              value: #{ bootstrap_apps.jetson_agent.offline_transcription_cpu_threads | default('2', true) | tojson }#
+            - name: OFFLINE_ARCHIVE_NICE_LEVEL
+              value: #{ bootstrap_apps.jetson_agent.offline_archive_nice_level | default('10', true) | tojson }#
             - name: TAB5_PTT_READ_ONLY_WORKFLOW_UUID
               value: #{ (bootstrap_apps.management.TAB5_PTT_READ_ONLY_WORKFLOW_UUID | default('', true) | string) | tojson }#
             - name: TAB5_PTT_RELAY_TOKEN

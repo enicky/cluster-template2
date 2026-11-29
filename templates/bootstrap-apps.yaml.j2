@@ -34,6 +34,17 @@ bootstrap_apps:
   jetson_agent:
     device_token: "{{ JETSON_AGENT_DEVICE_TOKEN }}"  # Will be encrypted by SOPS
     dashboard_auth_token: "{{ JETSON_DASHBOARD_AUTH_TOKEN }}"  # Will be encrypted by SOPS
+    offline_summary_workflow_uuid: "{{ OFFLINE_SUMMARY_WORKFLOW_UUID }}"
+    striide_chat_base_url: "{{ STRIIDE_CHAT_BASE_URL }}"
+    striide_chat_api_key: "{{ STRIIDE_CHAT_API_KEY }}"  # Will be encrypted by SOPS
+    striide_chat_bearer_token: "{{ STRIIDE_CHAT_BEARER_TOKEN }}"  # Will be encrypted by SOPS
+    striide_chat_workflow_uuid: "{{ STRIIDE_CHAT_WORKFLOW_UUID }}"
+    offline_transcription_backend: "{{ OFFLINE_TRANSCRIPTION_BACKEND | default('faster-whisper', true) }}"
+    offline_transcription_model: "{{ OFFLINE_TRANSCRIPTION_MODEL | default('nvidia/parakeet-tdt-0.6b-v3' if OFFLINE_TRANSCRIPTION_BACKEND == 'parakeet-nemo' else 'small', true) }}"
+    offline_transcription_device: "{{ OFFLINE_TRANSCRIPTION_DEVICE | default('cpu', true) }}"
+    offline_transcription_compute_type: "{{ OFFLINE_TRANSCRIPTION_COMPUTE_TYPE | default('int8', true) }}"
+    offline_transcription_cpu_threads: "{{ OFFLINE_TRANSCRIPTION_CPU_THREADS | default('2', true) }}"
+    offline_archive_nice_level: "{{ OFFLINE_ARCHIVE_NICE_LEVEL | default('10', true) }}"
     # Required by the Agent Voice WebSocket server; the auth token is encrypted by SOPS.
     striide_voice_url: "{{ STRIIDE_VOICE_URL }}"
     striide_voice_workflow_uuid: "{{ STRIIDE_VOICE_WORKFLOW_UUID }}"

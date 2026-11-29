@@ -159,6 +159,22 @@ The Jetson Secret template copies these values into the SOPS-encrypted
 After the Secret is updated, restart the Jetson agent so its environment is
 refreshed.
 
+### Jetson Offline Recording Summaries
+
+Set `offline_summary_workflow_uuid` under `jetson_agent` in the local,
+git-ignored `bootstrap-apps.yaml`. Summary generation also needs the Striide
+Chat URL and either `striide_chat_api_key` or `striide_chat_bearer_token`,
+unless the URL and API key are already configured in the Jetson's persisted
+Milo settings. Use a dedicated Striide summarization workflow.
+
+`task configure -y` renders these settings into the SOPS-encrypted
+`jetson-agent` Secret and wires them to the pod. It also exposes
+`striide_chat_workflow_uuid` for generic scheduled `execute_llm` tasks and the
+`offline_transcription_*` settings for tuning transcription. Transcription
+defaults are faster-whisper, small, CPU, int8, and two CPU threads; MP3 archive
+priority defaults to nice level 10. Commit the rendered Kubernetes files; Argo
+CD will then sync the updated Deployment and Secret.
+
 ### Tool Planner
 
 Tool Planner is deployed from its versioned Helm chart in the

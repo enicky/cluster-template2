@@ -25,7 +25,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: jetson-agent
-          image: acrimmersiveroomprod.azurecr.io/immersive-room/jetson-agent-rk1:20261129.1
+          image: acrimmersiveroomprod.azurecr.io/immersive-room/jetson-agent-rk1:20261129.2
           imagePullPolicy: Always
           ports:
             - name: dashboard
@@ -38,7 +38,7 @@ spec:
             - name: BROKER_URL
               value: "ws://broker.home.svc.cluster.local:8765"
             - name: DEVICE_AGENT_VERSION
-              value: "20261129.1"
+              value: "20261129.2"
             - name: DEVICE_TOKEN
               valueFrom:
                 secretKeyRef:
@@ -49,6 +49,31 @@ spec:
                 secretKeyRef:
                   name: jetson-agent
                   key: DASHBOARD_AUTH_TOKEN
+            - name: OFFLINE_SUMMARY_WORKFLOW_UUID
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: OFFLINE_SUMMARY_WORKFLOW_UUID
+            - name: STRIIDE_CHAT_BASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: STRIIDE_CHAT_BASE_URL
+            - name: STRIIDE_CHAT_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: STRIIDE_CHAT_API_KEY
+            - name: STRIIDE_CHAT_BEARER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: STRIIDE_CHAT_BEARER_TOKEN
+            - name: STRIIDE_CHAT_WORKFLOW_UUID
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: STRIIDE_CHAT_WORKFLOW_UUID
             - name: STRIIDE_VOICE_URL
               valueFrom:
                 secretKeyRef:
@@ -71,6 +96,18 @@ spec:
               value: jetson-agent-rk1
             - name: OFFLINE_RECORDING_SOURCE
               value: audio_bridge
+            - name: OFFLINE_TRANSCRIPTION_BACKEND
+              value: "faster-whisper"
+            - name: OFFLINE_TRANSCRIPTION_MODEL
+              value: "small"
+            - name: OFFLINE_TRANSCRIPTION_DEVICE
+              value: "cpu"
+            - name: OFFLINE_TRANSCRIPTION_COMPUTE_TYPE
+              value: "int8"
+            - name: OFFLINE_TRANSCRIPTION_CPU_THREADS
+              value: "2"
+            - name: OFFLINE_ARCHIVE_NICE_LEVEL
+              value: "10"
             - name: TAB5_PTT_READ_ONLY_WORKFLOW_UUID
               value: "4408f0f7-5be7-f111-91f0-7ced8dad1343"
             - name: TAB5_PTT_RELAY_TOKEN
