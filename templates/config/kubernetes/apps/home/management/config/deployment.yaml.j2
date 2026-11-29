@@ -69,6 +69,10 @@ spec:
               value: /var/lib/tab5-receipts/receipts.sqlite3
             - name: TAB5_IMR_PROJECTOR_POWER_ENABLED
               value: #{ (bootstrap_apps.management.TAB5_IMR_PROJECTOR_POWER_ENABLED | default(false) | string | lower) | tojson }#
+            - name: TAB5_IMR_LIVING_ROOM_PROJECTOR_POWER_ENABLED
+              value: #{ (bootstrap_apps.management.TAB5_IMR_LIVING_ROOM_PROJECTOR_POWER_ENABLED | default(false) | string | lower) | tojson }#
+            - name: TAB5_IMR_LIVING_ROOM_PROJECTOR_SOURCES_ENABLED
+              value: #{ (bootstrap_apps.management.TAB5_IMR_LIVING_ROOM_PROJECTOR_SOURCES_ENABLED | default(false) | string | lower) | tojson }#
             - name: TAB5_IMR_PRESENT_ENABLED
               value: #{ (bootstrap_apps.management.TAB5_IMR_PRESENT_ENABLED | default(false) | string | lower) | tojson }#
             - name: TAB5_IMR_VESTABOARD_ENABLED
