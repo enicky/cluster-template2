@@ -22,14 +22,14 @@ sops:
     - recipient: age1086gtxn8l9dh0t2y0nu5ye0hczjyjc7q5tengjcf8lkynlta653sapg96f
       enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB0U2x0V3JSck5LWnhBajAr
-        d2NYSWIzQzB1R29FTnNwb3M1OWtOR1dPNG44CnVGUkZYNmdDTTRoS2xnSlR4bnIx
-        bGFtSWdMUlM5STVvM0lYSkJFRGUwcG8KLS0tIFcvOFVTbkRqWHNaWGxPaGZuUUR3
-        TzNIY1VLelZ0czk4d1NpY0FXMHZYY1kKXNBKcwPMunJPIQQtI4LSl77X1ZUrf3we
-        5wsw+jXdY3qK0NI6RdTZYdNfURe3fF8dpRG4tbtlITviXc/Mb5jYnQ==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBVSDZuZmZ4QjE0anZvTmlw
+        MmxWOEx2YkVvZndJZU05aXBLOXdGT3NlWUQ0CnM0OSs1aW5GRy9lZXZqeXNGeXJ2
+        RHl3aER5dFRoQzVSenFKK2xaQ0dMc1kKLS0tIFJINkI4VFpST1NtdnFBMEx3ZXdj
+        MEdObzJ1YnRiWEpJL1V0SXpLWWJrVEkKO2duEJHJR5eHmb5+rnDPkdSwU+y1x1Py
+        w2K0Am20XAv1kw+Bq9yA7Mdt/4g66XAJsgX4fORGqoJw3aUA6N4vuA==
         -----END AGE ENCRYPTED FILE-----
-  lastmodified: "2026-11-29T08:39:08Z"
-  mac: ENC[AES256_GCM,data:U3vgnX3Q3HlOvqHXL3z4zp5ql0eu27f047Y7U4e767klp2QoNAhTPP5LcVUmKwQF0FYbwSGsv9GWsXUEPCaHg6USgGaNwdAajLClWjQRV7DFKoIHa6kPUcstTYDhZAdHSMuHDy9oYo/knepxh7HfYIKRiCfsAjDPHcj8LjrMg+o=,iv:12Xiw7B7Di+bU8BQic9YbhIQUGdT6oWJzCcRXqXLPBU=,tag:L9Kcyflr/meG7puuWMd+/A==,type:str]
+  lastmodified: "2026-11-29T09:06:46Z"
+  mac: ENC[AES256_GCM,data:wO5liuDst0QN9FtwVcFbI2T8uP4H0XVpHTMfA2zt9yrolOEyzT+6WtCJPQv1Ik+/1LoWo/6Ugr4Toz7DwhepYmCCCZJjYdVWvzpHgKL5/tJuuvXOddRTeEyd3ddAVpzGxKpcSmw2qkIOr4XQHmNdgy8fPJjL8GruZ6pv5yIfFmY=,iv:1PPE6j8EvO4YexwTSIZs+mI16NBAWYwMwMVWhvzqMas=,tag:uB1VJnYB/OjHOe/swHqGuQ==,type:str]
   encrypted_regex: ^(data|stringData)$
   mac_only_encrypted: true
   version: 3.12.1
