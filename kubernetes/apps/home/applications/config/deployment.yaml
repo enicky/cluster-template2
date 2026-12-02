@@ -25,7 +25,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: applications
-          image: acrimmersiveroomprod.azurecr.io/immersive-room/applications-mcp:20261202.1
+          image: acrimmersiveroomprod.azurecr.io/immersive-room/applications-mcp:20261202.2
           imagePullPolicy: Always
           ports:
             - name: http
