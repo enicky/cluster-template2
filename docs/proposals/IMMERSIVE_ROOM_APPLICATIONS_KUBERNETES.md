@@ -83,7 +83,7 @@ The staging pipeline's `BuildPushApplicationsMcp` job is changed to a `docker bu
 | audio | `mcp_servers.audio_server` | 8001 | `mcp-audio` | none | none | No secret beyond broker token |
 | display | `mcp_servers.display_server` | 8002 | `mcp-display` | none | none | No secret beyond broker token |
 | vestaboard | `mcp_servers.vestaboard_server` | 8003 | `mcp-vestaboard` | `VESTABOARD_MCP_API_TOKEN` | `MCP_ALLOWED_HOSTS`, `MCP_ALLOWED_ORIGINS` | Hardware or Vestaboard API reach from cluster to confirm |
-| image-services | `mcp_servers.image_services_server` | 8007 | none (no broker) | `IMAGE_SERVICES_MCP_API_TOKEN` | `IMAGE_SERVICES_MCP_ALLOWED_HOSTS/ORIGINS`, `KIOSK_WELCOME_*` keys, Azure storage (`AZURE_STORAGE_*`) | Needs Azure storage access and OpenAI or Foundry keys |
+| image-services | `mcp_servers.image_services_server` | 8007 | none (no broker) | `IMAGE_SERVICES_MCP_API_TOKEN` | `IMAGE_SERVICES_MCP_ALLOWED_HOSTS/ORIGINS`, `KIOSK_WELCOME_*` keys, Azure storage (`AZURE_STORAGE_*`) | Needs Azure storage access and OpenAI or Foundry keys; storage account is shared with Management via `bootstrap_apps.management.storage_account_name`, and Azure client credentials come from `management-secrets`. |
 | room-mailbox | `mcp_servers.room_mailbox_server` | 8008 | none (no broker) | `ROOMMAILBOX_MCP_API_KEYS` (JSON) | `ROOMMAILBOX_MCP_ALLOWED_HOSTS/ORIGINS` | Graph credentials come per request in headers, not from server env |
 | management | `mcp_servers.management_server` | 8004 | `mcp-management` | `MANAGEMENT_API_TOKEN` | `PRESENCE_SOURCE_PRINCIPALS_JSON` | Already in cluster (proposal 002) |
 

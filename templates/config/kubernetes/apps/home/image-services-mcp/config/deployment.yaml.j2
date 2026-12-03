@@ -38,6 +38,36 @@ spec:
               value: image-services-mcp.#{ cloudflare_domain }#
             - name: IMAGE_SERVICES_MCP_ALLOWED_ORIGINS
               value: https://web-dashboard.#{ cloudflare_domain }#
+            - name: AZURE_TENANT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: management-secrets
+                  key: AZURE_TENANT_ID
+                  optional: true
+            - name: AZURE_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: management-secrets
+                  key: AZURE_CLIENT_ID
+                  optional: true
+            - name: AZURE_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: management-secrets
+                  key: AZURE_CLIENT_SECRET
+                  optional: true
+            - name: AZURE_STORAGE_ACCOUNT_NAME
+              value: #{ bootstrap_apps.management.storage_account_name }#
+            - name: AZURE_STORAGE_BLOB_URL
+              value: https://#{ bootstrap_apps.management.storage_account_name }#.blob.core.windows.net/
+            - name: AZURE_STORAGE_TABLE_URL
+              value: https://#{ bootstrap_apps.management.storage_account_name }#.table.core.windows.net/
+            - name: AZURE_STORAGE_BLOB_CONTAINER
+              value: kiosk-assets
+            - name: IMAGE_SERVICE_BLOB_CONTAINER
+              value: image-services
+            - name: AZURE_STORAGE_TABLE_NAME
+              value: KioskMetadata
             - name: IMAGE_SERVICES_MCP_API_TOKEN
               valueFrom:
                 secretKeyRef:
