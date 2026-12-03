@@ -38,24 +38,11 @@ spec:
               value: image-services-mcp.#{ cloudflare_domain }#
             - name: IMAGE_SERVICES_MCP_ALLOWED_ORIGINS
               value: https://web-dashboard.#{ cloudflare_domain }#
-            - name: AZURE_TENANT_ID
+            - name: AZURE_STORAGE_CONNECTION_STRING
               valueFrom:
                 secretKeyRef:
                   name: management-secrets
-                  key: AZURE_TENANT_ID
-                  optional: true
-            - name: AZURE_CLIENT_ID
-              valueFrom:
-                secretKeyRef:
-                  name: management-secrets
-                  key: AZURE_CLIENT_ID
-                  optional: true
-            - name: AZURE_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: management-secrets
-                  key: AZURE_CLIENT_SECRET
-                  optional: true
+                  key: AZURE_STORAGE_CONNECTION_STRING
             - name: AZURE_STORAGE_ACCOUNT_NAME
               value: #{ bootstrap_apps.management.storage_account_name }#
             - name: AZURE_STORAGE_BLOB_URL
