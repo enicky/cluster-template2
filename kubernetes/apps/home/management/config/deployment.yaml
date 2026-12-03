@@ -142,11 +142,11 @@ spec:
                   key: AZURE_CLIENT_SECRET
                   optional: true
             - name: AZURE_STORAGE_ACCOUNT_NAME
-              value: irkiosk3qedblqeh7rqa
+              value: irkioskstg49fecdee
             - name: AZURE_STORAGE_BLOB_URL
-              value: https://irkiosk3qedblqeh7rqa.blob.core.windows.net/
+              value: https://irkioskstg49fecdee.blob.core.windows.net/
             - name: AZURE_STORAGE_TABLE_URL
-              value: https://irkiosk3qedblqeh7rqa.table.core.windows.net/
+              value: https://irkioskstg49fecdee.table.core.windows.net/
             - name: AZURE_STORAGE_BLOB_CONTAINER
               value: kiosk-assets
             - name: IMAGE_SERVICE_BLOB_CONTAINER
