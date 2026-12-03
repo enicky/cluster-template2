@@ -34,6 +34,8 @@ spec:
           env:
             - name: PORT
               value: "8007"
+            - name: KIOSK_WELCOME_IMAGE_MODEL
+              value: gpt-image-2.5-sunburst
             - name: IMAGE_SERVICES_MCP_ALLOWED_HOSTS
               value: image-services-mcp.#{ cloudflare_domain }#
             - name: IMAGE_SERVICES_MCP_ALLOWED_ORIGINS
