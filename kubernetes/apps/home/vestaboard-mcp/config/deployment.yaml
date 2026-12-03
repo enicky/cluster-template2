@@ -25,7 +25,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: vestaboard-mcp
-          image: acrimmersiveroomprod.azurecr.io/immersive-room/vestaboard-mcp:20261203.1
+          image: acrimmersiveroomprod.azurecr.io/immersive-room/vestaboard-mcp:20261203.5
           imagePullPolicy: Always
           ports:
             - name: http
