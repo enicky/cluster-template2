@@ -153,6 +153,12 @@ spec:
               value: image-services
             - name: AZURE_STORAGE_TABLE_NAME
               value: KioskMetadata
+            - name: KIOSK_WELCOME_OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: image-services-mcp-secrets
+                  key: KIOSK_WELCOME_OPENAI_API_KEY
+                  optional: true
           volumeMounts:
             - name: tab5-receipts
               mountPath: /var/lib/tab5-receipts
