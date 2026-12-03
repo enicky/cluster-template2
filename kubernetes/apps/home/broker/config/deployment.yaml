@@ -25,7 +25,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: broker
-          image: acrimmersiveroomprod.azurecr.io/immersive-room/broker:20261203.5
+          image: acrimmersiveroomprod.azurecr.io/immersive-room/broker:20261203.6
           imagePullPolicy: Always
           ports:
             - name: websocket
