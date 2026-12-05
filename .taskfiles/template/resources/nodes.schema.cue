@@ -25,6 +25,7 @@ import (
 	secureboot?:   	 bool
 	encrypt_disk?: 	 bool
 	kernel_modules?: [...string]
+	additional_addresses?: list.UniqueItems() & [...net.IPv4]
 }
 
 #Config

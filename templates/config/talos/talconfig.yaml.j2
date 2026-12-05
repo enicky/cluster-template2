@@ -42,6 +42,9 @@ nodes:
           - vlanId: #{ node_vlan_tag }#
             addresses:
               - "#{ item.address }#/#{ node_cidr.split('/') | last }#"
+              #% for address in item.additional_addresses | default([], true) %#
+              - "#{ address }#/#{ node_cidr.split('/') | last }#"
+              #% endfor %#
             mtu: #{ item.mtu | default(1500, true) }#
             routes:
               - network: "0.0.0.0/0"
@@ -54,6 +57,9 @@ nodes:
         dhcp: false
         addresses:
           - "#{ item.address }#/#{ node_cidr.split('/') | last }#"
+          #% for address in item.additional_addresses | default([], true) %#
+          - "#{ address }#/#{ node_cidr.split('/') | last }#"
+          #% endfor %#
         routes:
           - network: "0.0.0.0/0"
             gateway: "#{ node_default_gateway }#"

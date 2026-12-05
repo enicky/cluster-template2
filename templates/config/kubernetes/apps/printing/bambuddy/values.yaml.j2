@@ -46,6 +46,8 @@ defaultPodOptions:
   hostNetwork: true
   dnsPolicy: ClusterFirstWithHostNet
   automountServiceAccountToken: false
+  nodeSelector:
+    kubernetes.io/hostname: controller-1
   terminationGracePeriodSeconds: 30
 
 persistence:
