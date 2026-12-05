@@ -8,21 +8,21 @@ metadata:
   labels:
     argocd.argoproj.io/secret-type: repository
 stringData:
-  type: ENC[AES256_GCM,data:J6s+,iv:oXtVyRChJkB3L17ojOtlQVeDQeX/5uwgRCjlQm+/d+I=,tag:bBB6DRi058Ipa/TWg/bvcQ==,type:str]
-  url: ENC[AES256_GCM,data:OE1GV4q9GserooHNLYlEB1v9lzbUsISKXgazGrW9IpRJU+KQl32haIHzXh44wbc=,iv:Zgs/dyzzDlwLufBcShcaPvSs3TRgNSOc3vNYeXEbDmM=,tag:coef8Vprx+Tj9IrCj8WdUA==,type:str]
+  type: ENC[AES256_GCM,data:ZPvO,iv:2r/brvj1jcvgEndM0fwVsPK17DQOPArqfH4JXKpt9og=,tag:go+57I5O4patM2/rfNz+Kg==,type:str]
+  url: ENC[AES256_GCM,data:EciM3W6qBlI04zMKSmzgYx4PMWwrPAXDT2mOIuu3Yz3jfRvNkdYL1FVvVxUVZ4M=,iv:h9RQAwS59DySWYTwATXf3v7U3tR81YqI7/hiTiMhkw8=,tag:NVjocd6k+ilyg8KzAnTxsw==,type:str]
 sops:
   age:
     - recipient: age1086gtxn8l9dh0t2y0nu5ye0hczjyjc7q5tengjcf8lkynlta653sapg96f
       enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBsUEdvVVlDbEJqLysyUzJR
-        b2NKMW9sS0FpejEybXRXcFErZ2dkbnpMVFM0ClZNSDQzU2tTSzVacnpuVldKdFRn
-        UFBsYVE4MlFOWERFREx5VHliUVRSbFUKLS0tIHo1QWU0aU9PYXRzaXBjUncwT0hw
-        TmlqQ2hrYTBtN0hZQlp3cHZ6OThFQjQKCfie4mVFmjaBpkVaymtQjg+32AFydmx3
-        vjPl/IdVwsB5DqqNGzLm8V0EAvhra75xgoDCd8cCUOz/8zREvPdIbg==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBNUmxSRDNqRlZoZVNuaS81
+        V0ZLQTE4Zk5kTXhTUUZlcjFrYmZiN1hxUEZzCkxFeC94OFl5amNoVHVsVEUyV0FJ
+        RjF5cnZ2MGp2WWo0dmRzQjUyUzhZNHcKLS0tIDF5NWRtVW5VbGdCMjlCd1lTWHlr
+        QmQ3alI1SGdzaFdDbUdaNitRSTBtSkkK4WxAbFGijpIMDpkU/tlj8m/oy3B8H98C
+        QsXU+SY9C5nKIASTeRhlAsFUUgo+Okmgzik/kZATJpymKnOOumZ5Gw==
         -----END AGE ENCRYPTED FILE-----
-  lastmodified: "2026-12-05T06:53:30Z"
-  mac: ENC[AES256_GCM,data:/Ou5NkH2jpDYytr7UFyU/DSvqeKigayQZy35Xe9QyTaM8kbJHeREcQlzanZKj5UqZ/GRuRDzP/+tAQdgDUfmmiZdB4+OOrGIuh2NNE6Yhz1Hs/4CxFWDf50Q6mqEEC4AgYOVNByljv6xWVV4iEx9yFzUTjyxrBmb4Qk6v84i30k=,iv:uRgCTzaYEu3JvdB0ad85tprHDHHVnOo3pLXkNLVtd/I=,tag:UqykbmWoYOLnK2IwhWR6+A==,type:str]
+  lastmodified: "2026-12-05T12:57:56Z"
+  mac: ENC[AES256_GCM,data:H6rAORixj8DsqeBzsbyUBtLU9kishBe9LUwllm8PsZXw8YeVj3sp6Oxm0upH3sGXHfYZxtU1S6aC2zn0tajQT6KUQmQUcELQUoQ/XypBeRZuuQuNKfaSWmaMbprq2EzpQgntV015Fp1pG2dO8k0TVS9kJo2RWm5vtHEgAG6O0fg=,iv:Uprc/fYjFLLoSdn5gRKEMQCrolOaaJUH9/pnxMrrixg=,tag:QvcPplCjibe1oQ59iIkLng==,type:str]
   encrypted_regex: ^(data|stringData)$
   mac_only_encrypted: true
   version: 3.12.1

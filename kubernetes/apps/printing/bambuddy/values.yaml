@@ -7,7 +7,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/maziggy/bambuddy
-          tag: latest
+          tag: daily
         env:
           TZ: Europe/Brussels
           PORT: "8000"
