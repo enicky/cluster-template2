@@ -1,0 +1,78 @@
+---
+controllers:
+  app:
+    strategy: Recreate
+    replicas: 1
+    containers:
+      app:
+        image:
+          repository: ghcr.io/maziggy/bambuddy
+          tag: latest
+        env:
+          TZ: Europe/Brussels
+          PORT: "8000"
+        ports:
+          - name: http
+            containerPort: 8000
+            protocol: TCP
+        probes:
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              tcpSocket:
+                port: http
+              periodSeconds: 30
+              timeoutSeconds: 5
+              failureThreshold: 3
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              tcpSocket:
+                port: http
+              periodSeconds: 10
+              timeoutSeconds: 5
+              failureThreshold: 3
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+          limits:
+            cpu: 1000m
+            memory: 2Gi
+
+defaultPodOptions:
+  hostNetwork: true
+  dnsPolicy: ClusterFirstWithHostNet
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 30
+
+persistence:
+  data:
+    enabled: true
+    type: persistentVolumeClaim
+    storageClass: longhorn
+    accessMode: ReadWriteOnce
+    size: 100Gi
+    globalMounts:
+      - path: /app/data
+  logs:
+    enabled: true
+    type: persistentVolumeClaim
+    storageClass: longhorn
+    accessMode: ReadWriteOnce
+    size: 5Gi
+    globalMounts:
+      - path: /app/logs
+
+service:
+  app:
+    controller: app
+    type: LoadBalancer
+    annotations:
+      lbipam.cilium.io/ips: "192.168.1.66"
+    ports:
+      http:
+        port: 8000
+        targetPort: 8000
