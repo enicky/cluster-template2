@@ -3,6 +3,8 @@
 spegel:
   containerdSock: /run/containerd/containerd.sock
   containerdRegistryConfigPath: /etc/cri/conf.d/hosts
+  registryFilters:
+    - '^ghcr\.io/maziggy/bambuddy:daily$'
 service:
   registry:
     hostPort: 29999
