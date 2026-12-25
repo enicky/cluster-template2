@@ -39,6 +39,8 @@ bootstrap_apps:
     striide_chat_api_key: "{{ STRIIDE_CHAT_API_KEY }}"  # Will be encrypted by SOPS
     striide_chat_bearer_token: "{{ STRIIDE_CHAT_BEARER_TOKEN }}"  # Will be encrypted by SOPS
     striide_chat_workflow_uuid: "{{ STRIIDE_CHAT_WORKFLOW_UUID }}"
+    striide_tenant_uuid: "{{ STRIIDE_TENANT_UUID | default('', true) }}"
+    striide_workspace_uuid: "{{ STRIIDE_WORKSPACE_UUID | default('', true) }}"
     offline_transcription_backend: "{{ OFFLINE_TRANSCRIPTION_BACKEND | default('faster-whisper', true) }}"
     offline_transcription_model: "{{ OFFLINE_TRANSCRIPTION_MODEL | default('nvidia/parakeet-tdt-0.6b-v3' if OFFLINE_TRANSCRIPTION_BACKEND == 'parakeet-nemo' else 'small', true) }}"
     offline_transcription_device: "{{ OFFLINE_TRANSCRIPTION_DEVICE | default('cpu', true) }}"
