@@ -159,6 +159,24 @@ The Jetson Secret template copies these values into the SOPS-encrypted
 After the Secret is updated, restart the Jetson agent so its environment is
 refreshed.
 
+### Background Task Monitoring
+
+The Jetson task monitor also needs the Striide tenant and workspace IDs. Add
+`STRIIDE_TENANT_UUID` and `STRIIDE_WORKSPACE_UUID` to the `rk1-secrets`
+variable group used to generate `bootstrap-apps.yaml`, and set the matching
+`striide_tenant_uuid` and `striide_workspace_uuid` fields under `jetson_agent`
+in the local, git-ignored `bootstrap-apps.yaml`.
+
+`task configure -y` renders both IDs through the encrypted `jetson-agent`
+Secret into the pod environment. The monitor stays disabled if either ID or the
+Striide Chat URL/API key is missing. It requires an API key; a bearer token by
+itself does not enable task monitoring. Use a Jetson runtime key with access to
+the configured voice and worker workflows, not a temporary administrator key.
+
+For a test deployment, use the test tenant/workspace IDs and set
+`striide_voice_workflow_uuid` to the test voice workflow. Do not put test IDs
+or test workflow UUIDs in the production variable group.
+
 ### Jetson Offline Recording Summaries
 
 Set `offline_summary_workflow_uuid` under `jetson_agent` in the local,

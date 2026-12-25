@@ -74,6 +74,18 @@ spec:
                 secretKeyRef:
                   name: jetson-agent
                   key: STRIIDE_CHAT_WORKFLOW_UUID
+            - name: STRIIDE_TENANT_UUID
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: STRIIDE_TENANT_UUID
+                  optional: true
+            - name: STRIIDE_WORKSPACE_UUID
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: STRIIDE_WORKSPACE_UUID
+                  optional: true
             - name: STRIIDE_VOICE_URL
               valueFrom:
                 secretKeyRef:
