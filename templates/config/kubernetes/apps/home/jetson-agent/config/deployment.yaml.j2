@@ -128,6 +128,12 @@ spec:
                   name: jetson-agent
                   key: TAB5_PTT_RELAY_TOKEN
                   optional: true
+            - name: PTT_AUDIO_BRIDGE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: PTT_AUDIO_BRIDGE_TOKEN
+                  optional: true
             - name: LOG_LEVEL
               value: info
             - name: DASHBOARD_PORT

@@ -152,12 +152,14 @@ jetson_agent:
   striide_voice_url: "wss://<Striide voice endpoint>"
   striide_voice_workflow_uuid: "<workflow UUID>"
   striide_voice_auth_token: "<auth token>"
+  ptt_audio_bridge_token: "<high-entropy bridge token>"
 ```
 
 The Jetson Secret template copies these values into the SOPS-encrypted
 `jetson-agent` Secret. Do not commit the plaintext bootstrap configuration.
-After the Secret is updated, restart the Jetson agent so its environment is
-refreshed.
+The host running `testffmpeg.py` must use the same value in
+`PTT_AUDIO_BRIDGE_TOKEN`. After the Secret is updated, restart the Jetson agent
+so its environment is refreshed.
 
 ### Background Task Monitoring
 
