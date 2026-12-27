@@ -104,6 +104,12 @@ spec:
                   name: jetson-agent
                   key: STRIIDE_VOICE_AUTH_TOKEN
                   optional: true
+            - name: STRIIDE_ANNOUNCER_WORKFLOW_UUID
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: STRIIDE_ANNOUNCER_WORKFLOW_UUID
+                  optional: true
             - name: DEVICE_ID
               value: jetson-agent-rk1
             - name: OFFLINE_RECORDING_SOURCE

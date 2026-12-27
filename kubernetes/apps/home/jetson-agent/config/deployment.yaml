@@ -25,7 +25,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: jetson-agent
-          image: acrimmersiveroomprod.azurecr.io/immersive-room/jetson-agent-rk1:20261226.1
+          image: acrimmersiveroomprod.azurecr.io/immersive-room/jetson-agent-rk1:20261227.1
           imagePullPolicy: Always
           ports:
             - name: dashboard
@@ -38,7 +38,7 @@ spec:
             - name: BROKER_URL
               value: "ws://broker.home.svc.cluster.local:8765"
             - name: DEVICE_AGENT_VERSION
-              value: "20261226.1"
+              value: "20261227.1"
             - name: DEVICE_TOKEN
               valueFrom:
                 secretKeyRef:
@@ -103,6 +103,12 @@ spec:
                 secretKeyRef:
                   name: jetson-agent
                   key: STRIIDE_VOICE_AUTH_TOKEN
+                  optional: true
+            - name: STRIIDE_ANNOUNCER_WORKFLOW_UUID
+              valueFrom:
+                secretKeyRef:
+                  name: jetson-agent
+                  key: STRIIDE_ANNOUNCER_WORKFLOW_UUID
                   optional: true
             - name: DEVICE_ID
               value: jetson-agent-rk1
