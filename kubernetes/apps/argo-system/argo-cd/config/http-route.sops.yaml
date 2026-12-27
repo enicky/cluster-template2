@@ -17,14 +17,14 @@ sops:
     - recipient: age1086gtxn8l9dh0t2y0nu5ye0hczjyjc7q5tengjcf8lkynlta653sapg96f
       enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBtYVY2aW9EZW45aldiZXdI
-        ajM3SWpxSXhvaXFvakxNU2duRmpod2swTkRvClBEZHhLWTdYQUNPQjA5djZqMk1q
-        TE5PeTBIMWQwL0V2eFY5RXFaSjNUL1EKLS0tIEE5TkdJWjdENU5oZnIvQjd1bU1X
-        VjUwME9PSHVhYUwxanp3cTZiL3RNMHcKLmHABfkmOVyllr1mdEBYvxW9KgRUne12
-        XMsqfOxNK5wirq5KO0jVqGe9QCBiHVxHq3UzUVpzx6FgE9UM18G4xQ==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB5WkFJUzVKLy96ZUVFMHI2
+        UDNoclhLd3lYZmdsTDdGUzFvRExBZ2FQMjFrCmdUc1JSWk4wbDhjLys5MWpldkxt
+        TDNNdmNFTGVTOWNaM1lhbkhJcE96YmcKLS0tIHJDYUZPM0pxN1dzQm1FQ1ZYWk0r
+        eUZzOXBJd0JtdE5EUmZWL1AvWDA4Zk0KaqXETc60aKxl9ciSaMoj62wDo4Fq6Gdg
+        FCIbQyePy7+Ml84lfxVDm/iez9WL9LWIfv0rK/IG7C6b7xImzycDXA==
         -----END AGE ENCRYPTED FILE-----
-  lastmodified: "2026-12-27T09:27:49Z"
-  mac: ENC[AES256_GCM,data:A3EBr47vydh4HKHCO4ApwzE7eLYmumWAcOGs54LfUbWp9EiZ2IUiJmlJL+Et1dgWL8c4YQUDdL7lctNSmDTqkBvTg1eFHd6EqmcJT3H2ZjOrSJar40ToWbs7oqYDMxY7C68jT/uZicVONiQD/hA+FP1Kn8ehiawL5NEqCgf1uZ8=,iv:4B1neeQkgMdAC0aevjnBtvJtW/D/4t/acA2K9Wm2pXs=,tag:x9zOPBP6D+gc/BHIjTE1fA==,type:str]
+  lastmodified: "2026-12-27T11:11:58Z"
+  mac: ENC[AES256_GCM,data:yWe1jZr97HCJAFXp6LNtGSi9MqmH49JY9sL+Q/V2lvims9HoboEvrCvC+4135W8nyo7a1hwZmY4jqplfYsVe9+I/omIbET1emQkOr1AelVj3enHQIvRwWJ2L91XHcqMXLdnZ4Ct0MGeQiDzC+wH3wbWMra8eu+4OSIvkVa0KztU=,iv:BVf6R27bNaAJISIRuXY44jZiMd9dwjZ5/mJunULy6lo=,tag:DzCvhpe/z3mHdXLqZGe/HQ==,type:str]
   encrypted_regex: ^(data|stringData)$
   mac_only_encrypted: true
   version: 3.12.1
