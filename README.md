@@ -232,6 +232,44 @@ generated Argo applications and secret files are encrypted before committing.
 The database uses a 20Gi Longhorn volume. Database backup and restore are not
 configured by this app and must be established before production use.
 
+### Nør mock staging
+
+The Nør first-release UI can be staged privately at
+`https://nor-staging.<cloudflare_domain>` through `envoy-internal`. This host is
+for devices on the private network using the cluster's split-DNS setup; it is
+not the public storefront. The current `/workshop` route is unauthenticated, so
+do not expose this app through `envoy-external` or use real customer data.
+
+The app deployment source is under
+`templates/config/kubernetes/apps/home/nor-staging/`, with its Argo CD
+application at `templates/config/kubernetes/argo/apps/home/nor-staging.yaml.j2`.
+It deploys one ARM64 replica of the mock-only web image and reads no customer
+data or application secrets.
+
+Before rendering, add the following block to the local, git-ignored
+`bootstrap-apps.yaml`, or supply the corresponding variables to the protected
+cluster bootstrap pipeline: `NOR_STAGING_WEB_DIGEST`,
+`NOR_STAGING_GHCR_USERNAME`, and `NOR_STAGING_GHCR_READ_TOKEN`. Set the
+username to `enicky`, use the published ARM64 image digest, and use a separate
+GitHub classic PAT with **read-only `read:packages`** access for the private
+package. Mark the token as secret; never reuse the GHCR publishing token or
+commit the plaintext bootstrap file.
+
+```yaml
+nor_staging:
+  web_digest: "sha256:<published nor-platform-web image digest>"
+  ghcr:
+    username: "enicky"
+    read_token: "<read-only GHCR package token>"
+```
+
+`task configure -y` renders the image pull Secret through SOPS and the Argo
+application points only to the cluster's rendered Kubernetes path. Verify the
+generated GHCR Secret is encrypted and inspect the rendered hostname, internal
+Gateway parent, image digest and ARM64 selector before committing generated
+output. Do not configure or deploy this staging app until the read-only token is
+available. It is not a production deployment and does not enable public sales.
+
 #### Full Tool Planner release workflow
 
 The application and cluster configuration are separate repositories. Merge
