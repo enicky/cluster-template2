@@ -272,38 +272,44 @@ accounts until B-17 backs up and restores this database.
 The Nør first-release UI can be staged privately at
 `https://nor-staging.<cloudflare_domain>` through `envoy-internal`. This host is
 for devices on the private network using the cluster's split-DNS setup; it is
-not the public storefront. The current `/workshop` route is unauthenticated, so
-do not expose this app through `envoy-external` or use real customer data.
+not the public storefront. The currently deployed v0.1.0 image still has an
+unauthenticated `/workshop` route, so keep it internal and do not use real
+customer data.
 
 The app deployment source is under
 `templates/config/kubernetes/apps/home/nor-staging/`, with its Argo CD
 application at `templates/config/kubernetes/argo/apps/home/nor-staging.yaml.j2`.
-It deploys one ARM64 replica of the mock-only web image and reads no customer
-data or application secrets.
+The Auth.js source now protects workshop pages through Authentik, and the
+Deployment template supplies the OIDC issuer/client ID and SOPS-managed
+`AUTH_SECRET`. The running staging digest must be updated to that auth-enabled
+web image before the route is considered protected. The public client uses
+PKCE and does not require an Authentik client secret.
 
 Before rendering, add the following block to the local, git-ignored
 `bootstrap-apps.yaml`, or supply the corresponding variables to the protected
-cluster bootstrap pipeline: `NOR_STAGING_WEB_DIGEST`,
-`NOR_STAGING_GHCR_USERNAME`, and `NOR_STAGING_GHCR_READ_TOKEN`. Set the
-username to `enicky`, use the published ARM64 image digest, and use a separate
-GitHub classic PAT with **read-only `read:packages`** access for the private
-package. Mark the token as secret; never reuse the GHCR publishing token or
-commit the plaintext bootstrap file.
+cluster bootstrap pipeline: `NOR_STAGING_WEB_DIGEST`, `NOR_STAGING_AUTH_SECRET`,
+`NOR_STAGING_GHCR_USERNAME`, and `NOR_STAGING_GHCR_READ_TOKEN`. Generate
+`AUTH_SECRET` independently with `openssl rand -hex 32`; it encrypts the
+Auth.js session cookie. Set the username to `enicky`, use the published ARM64
+image digest, and use a separate GitHub classic PAT with **read-only
+`read:packages`** access for the private package. Mark the token as secret;
+never reuse the GHCR publishing token or commit the plaintext bootstrap file.
 
 ```yaml
 nor_staging:
   web_digest: "sha256:<published nor-platform-web image digest>"
+  auth_secret: "<independent Auth.js session secret>"
   ghcr:
     username: "enicky"
     read_token: "<read-only GHCR package token>"
 ```
 
-`task configure -y` renders the image pull Secret through SOPS and the Argo
-application points only to the cluster's rendered Kubernetes path. Verify the
-generated GHCR Secret is encrypted and inspect the rendered hostname, internal
-Gateway parent, image digest and ARM64 selector before committing generated
-output. Do not configure or deploy this staging app until the read-only token is
-available. It is not a production deployment and does not enable public sales.
+`task configure -y` renders the image pull and Auth.js session Secrets through
+SOPS. Verify both Secrets are encrypted and inspect the rendered hostname,
+internal Gateway parent, image digest and ARM64 selector before committing
+generated output. The Authentik OIDC provider is bound to `akadmin`; local Nør
+roles and admin API authorization remain incomplete. Do not expose this app
+through `envoy-external` or enable public sales.
 
 #### Full Tool Planner release workflow
 

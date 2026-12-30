@@ -6,25 +6,8 @@ spec:
   parentRefs:
     - name: envoy-external
       namespace: network
-  hostnames:
-    - argo.gitlab.be
+  hostnames: ["argo.gitlab.be"]
   rules:
     - backendRefs:
         - name: argocd-server
           port: 80
-sops:
-  age:
-    - recipient: age1086gtxn8l9dh0t2y0nu5ye0hczjyjc7q5tengjcf8lkynlta653sapg96f
-      enc: |
-        -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBlUUlFMlNyWGtJWmVmRmNT
-        NGpQS3YxTnBGalJtNGxBSlRkdVdIV3VIUlU0CjJ5YVFXZjlXaTd5QkhINE9nbzMy
-        amxmZDBBems2Tkk5Uy9oaDZlcVJnSVEKLS0tIE42d28vdll4N2grQlFlRC9aWG4v
-        SmVHaGh0YmJFb3BkSm9RN09tT0sxT0kK8APjM9Y42fq4T3jwsYKsvzRikHoi6/pP
-        kWtgUAjSd2/FEA2SLIjGPH9Svb7ygF+nhe9YJ5HbYtET5hsfegfp7g==
-        -----END AGE ENCRYPTED FILE-----
-  lastmodified: "2026-12-29T16:16:21Z"
-  mac: ENC[AES256_GCM,data:l0Qp+Z2N/4P9bB8ppLQF2xQA7+oRL/lr0gdwhO1vf6LPjsFh6UQ8O9a6h7qwnMqOOXeG3e9XQMEphhKcbjhOv42EX7zhPlQXOcWyvZfwli3IX11DW8/+yymiSvbuCxLzi0JaRHz2+540ALdTVgESLDetgFZbjTKdBGlXiyTsvhU=,iv:9YmU5868L0RFLszLSttZR+FJjR++HIjXEL6HUu0KQ+g=,tag:wPTPY0JVSLD30npKFlgO+A==,type:str]
-  encrypted_regex: ^(data|stringData)$
-  mac_only_encrypted: true
-  version: 3.12.1
