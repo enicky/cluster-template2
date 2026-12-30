@@ -32,6 +32,31 @@ spec:
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
+      initContainers:
+        - name: wait-for-postgres
+          image: postgres:17-alpine
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -ec
+            - |
+              attempt=0
+              until pg_isready -q -h nor-api-postgres.home.svc.cluster.local -p 5432 -U nor_migration -d nor; do
+                attempt=$((attempt + 1))
+                if [ "$attempt" -ge 60 ]; then
+                  echo "PostgreSQL did not become ready within 120 seconds." >&2
+                  exit 1
+                fi
+                sleep 2
+              done
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 999
+            runAsGroup: 999
+            capabilities:
+              drop: ["ALL"]
       containers:
         - name: migrate
           image: ghcr.io/enicky/nor-platform-api@#{ bootstrap_apps.nor_api.image_digest }#

@@ -318,7 +318,9 @@ The API is an internal-only ClusterIP Service at
 `nor-api.home.svc.cluster.local:3001`; it has no public HTTPRoute. The
 `nor-api-postgres` Argo app provisions a dedicated PostgreSQL 17 StatefulSet
 with a Longhorn volume. The API Argo app then runs a one-shot Sync-hook Job
-from the API image, applying checksummed migrations before the API Deployment.
+from the API image, waits for PostgreSQL to accept connections, and applies
+checksummed migrations before the API Deployment. The readiness wait handles
+initial synchronization timing between the separate Argo applications.
 The API runs as the restricted `nor_api` role; migrations use `nor_migration`.
 
 After the release pipeline publishes both ARM64 image digests, set
