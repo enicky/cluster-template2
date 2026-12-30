@@ -1,0 +1,20 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nor-api-postgres-init-roles
+  namespace: home
+data:
+  10-create-roles.sql: |
+    \set ON_ERROR_STOP on
+    \getenv migration_password NOR_API_MIGRATION_PASSWORD
+    \getenv runtime_password NOR_API_RUNTIME_PASSWORD
+
+    CREATE ROLE nor_migration LOGIN PASSWORD :'migration_password';
+    CREATE ROLE nor_api LOGIN PASSWORD :'runtime_password';
+
+    ALTER DATABASE nor OWNER TO nor_migration;
+    ALTER SCHEMA public OWNER TO nor_migration;
+    REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+    GRANT CONNECT ON DATABASE nor TO nor_api;
+    GRANT USAGE ON SCHEMA public TO nor_api;

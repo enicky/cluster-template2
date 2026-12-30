@@ -31,7 +31,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/enicky/nor-platform-web@sha256:12cf2d9b128e22375be7e3792d321a897c487544a3f733a0e93b925d8b0fe7ea
+          image: ghcr.io/enicky/nor-platform-web@sha256:e444941bc5de41dc44440062538151666dd43e72bc33f8ebf8b5d0404d935eab
           imagePullPolicy: IfNotPresent
           env:
             - name: AUTH_URL
@@ -47,7 +47,7 @@ spec:
                   name: nor-staging-auth
                   key: NOR_API_AUTH_SECRET
             - name: NOR_API_INTERNAL_URL
-              value: ""
+              value: "http://nor-api.home.svc.cluster.local:3001/api/v1"
             - name: AUTH_TRUST_HOST
               value: "true"
             - name: AUTHENTIK_ISSUER

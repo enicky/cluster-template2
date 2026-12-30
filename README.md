@@ -235,9 +235,11 @@ configured by this app and must be established before production use.
 ### Authentik staff identity provider
 
 Authentik is the self-hosted OIDC provider for Nør staff (D-09). It runs in
-the `home` namespace with a dedicated Longhorn-backed PostgreSQL database. The
-private `HTTPRoute` uses `auth.<cloudflare_domain>` on `envoy-internal`, matching
-the VPN-only Nør staging pattern; do not add an `envoy-external` route.
+the `home` namespace with a dedicated Longhorn-backed PostgreSQL database. Its
+`auth.<cloudflare_domain>` HTTPRoute is served through `envoy-external` and the
+Cloudflare Tunnel so the OIDC browser flow can reach it. Authentik itself still
+requires authentication; Cloudflare Access policy coverage and OIDC endpoint
+compatibility must be reviewed separately.
 
 The chart is pinned to `2026.11.1` and follows the
 [official Kubernetes install guidance](https://docs.goauthentik.io/install-config/install/kubernetes/);
@@ -263,35 +265,36 @@ authentik:
 `task configure -y` renders the shared Authentik/PostgreSQL Secret through
 SOPS. Verify the generated Secret is encrypted before
 committing rendered manifests. Finish Authentik's initial owner setup and
-enable MFA over the VPN. This deployment template does not register the Nør
-OIDC client or connect the Nør app yet. Do not use it for production staff
-accounts until B-17 backs up and restores this database.
+enable MFA. This template does not register the Nør OIDC client. Do not use
+it for production staff accounts until B-17 backs up and restores this database.
 
 ### Nør mock staging
 
-The Nør first-release UI can be staged privately at
-`https://nor-staging.<cloudflare_domain>` through `envoy-internal`. This host is
-for devices on the private network using the cluster's split-DNS setup; it is
-not the public storefront. The currently deployed v0.1.0 image still has an
-unauthenticated `/workshop` route, so keep it internal and do not use real
-customer data.
+The Nør staging UI is available at
+`https://nor-staging.<cloudflare_domain>` through `envoy-external` and the
+Cloudflare Tunnel. It is a staging site, not the public storefront, and still
+uses mock catalogue data. The user verified the Authentik OIDC sign-in and
+return to `/workshop` on 2026-12-30. Cloudflare Access coverage has not been
+independently verified; do not connect real customer data or enable sales.
 
 The app deployment source is under
 `templates/config/kubernetes/apps/home/nor-staging/`, with its Argo CD
 application at `templates/config/kubernetes/argo/apps/home/nor-staging.yaml.j2`.
-The Auth.js source now protects workshop pages through Authentik, and the
-Deployment template supplies the OIDC issuer/client ID and SOPS-managed
-`AUTH_SECRET`. The running staging digest must be updated to that auth-enabled
-web image before the route is considered protected. The public client uses
-PKCE and does not require an Authentik client secret.
+The Deployment template supplies the OIDC issuer/client ID, SOPS-managed
+`AUTH_SECRET` and the server-only API assertion secret. The current v0.2.0 web
+image is Authentik-enabled. The public client uses PKCE and does not require an
+Authentik client secret.
 
 Before rendering, add the following block to the local, git-ignored
 `bootstrap-apps.yaml`, or supply the corresponding variables to the protected
 cluster bootstrap pipeline: `NOR_STAGING_WEB_DIGEST`, `NOR_STAGING_AUTH_SECRET`,
-`NOR_STAGING_GHCR_USERNAME`, and `NOR_STAGING_GHCR_READ_TOKEN`. Generate
+`NOR_API_AUTH_SECRET`, `NOR_API_INTERNAL_URL`, `NOR_STAGING_GHCR_USERNAME`,
+and `NOR_STAGING_GHCR_READ_TOKEN`. Generate
 `AUTH_SECRET` independently with `openssl rand -hex 32`; it encrypts the
-Auth.js session cookie. Set the username to `enicky`, use the published ARM64
-image digest, and use a separate GitHub classic PAT with **read-only
+Auth.js session cookie. Keep `NOR_API_AUTH_SECRET` at least 32 bytes and shared
+only between the web and API servers. Set `NOR_API_INTERNAL_URL` to the
+cluster-internal API base URL. Set the username to `enicky`, use the published
+ARM64 web digest, and use a separate GitHub classic PAT with **read-only
 `read:packages`** access for the private package. Mark the token as secret;
 never reuse the GHCR publishing token or commit the plaintext bootstrap file.
 
@@ -304,12 +307,30 @@ nor_staging:
     read_token: "<read-only GHCR package token>"
 ```
 
-`task configure -y` renders the image pull and Auth.js session Secrets through
-SOPS. Verify both Secrets are encrypted and inspect the rendered hostname,
-internal Gateway parent, image digest and ARM64 selector before committing
-generated output. The Authentik OIDC provider is bound to `akadmin`; local Nør
-roles and admin API authorization remain incomplete. Do not expose this app
-through `envoy-external` or enable public sales.
+`task configure -y` renders the image-pull, Auth.js session, and API assertion
+Secrets through SOPS. Verify all Secrets are encrypted and inspect the hostname,
+external Gateway parent, image digest and ARM64 selector before committing
+generated output.
+
+### Nør API and migrations
+
+The API is an internal-only ClusterIP Service at
+`nor-api.home.svc.cluster.local:3001`; it has no public HTTPRoute. The
+`nor-api-postgres` Argo app provisions a dedicated PostgreSQL 17 StatefulSet
+with a Longhorn volume. The API Argo app then runs a one-shot Sync-hook Job
+from the API image, applying checksummed migrations before the API Deployment.
+The API runs as the restricted `nor_api` role; migrations use `nor_migration`.
+
+After the release pipeline publishes both ARM64 image digests, set
+`nor_api.image_digest` and fill the local, git-ignored `nor_api.postgres`
+passwords. Use independent strong passwords; the migration and runtime
+passwords should be lowercase hex so the generated PostgreSQL URLs need no
+escaping. The `nor_staging.api_internal_url` value should point to the internal
+Service URL above. Then run `task configure -y`, verify all generated SOPS
+Secrets are encrypted, review the generated Kubernetes output, and commit the
+template and generated files. Argo sync order is PostgreSQL, API/migration Job,
+then Nør staging. Do not run migrations from the hosted Azure agent or expose
+PostgreSQL outside the cluster.
 
 #### Full Tool Planner release workflow
 

@@ -74,6 +74,13 @@ bootstrap_apps:
       username: "{{ NOR_STAGING_GHCR_USERNAME }}"
       read_token: "{{ NOR_STAGING_GHCR_READ_TOKEN }}"  # Will be encrypted by SOPS
 
+  nor_api:
+    image_digest: "{{ NOR_API_IMAGE_DIGEST }}"
+    postgres:
+      superuser_password: "{{ NOR_API_POSTGRES_SUPERUSER_PASSWORD }}"  # Will be encrypted by SOPS
+      migration_password: "{{ NOR_API_POSTGRES_MIGRATION_PASSWORD }}"  # Use a hex-encoded password
+      runtime_password: "{{ NOR_API_POSTGRES_RUNTIME_PASSWORD }}"  # Use a hex-encoded password
+
   authentik:
     chart_version: "2026.11.1"
     secret_key: "{{ AUTHENTIK_SECRET_KEY }}"  # Will be encrypted by SOPS
