@@ -41,6 +41,13 @@ spec:
                 secretKeyRef:
                   name: nor-staging-auth
                   key: AUTH_SECRET
+            - name: NOR_API_AUTH_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: nor-staging-auth
+                  key: NOR_API_AUTH_SECRET
+            - name: NOR_API_INTERNAL_URL
+              value: "#{ bootstrap_apps.nor_staging.api_internal_url }#"
             - name: AUTH_TRUST_HOST
               value: "true"
             - name: AUTHENTIK_ISSUER
