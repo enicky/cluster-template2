@@ -71,6 +71,12 @@ bootstrap_apps:
       username: "{{ NOR_STAGING_GHCR_USERNAME }}"
       read_token: "{{ NOR_STAGING_GHCR_READ_TOKEN }}"  # Will be encrypted by SOPS
 
+  authentik:
+    chart_version: "2026.11.1"
+    secret_key: "{{ AUTHENTIK_SECRET_KEY }}"  # Will be encrypted by SOPS
+    postgres:
+      password: "{{ AUTHENTIK_POSTGRES_PASSWORD }}"  # Will be encrypted by SOPS
+
   longhorn:
     ingress:
       host: "{{ LONGHORN_INGRESS_HOST }}"

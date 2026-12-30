@@ -232,6 +232,41 @@ generated Argo applications and secret files are encrypted before committing.
 The database uses a 20Gi Longhorn volume. Database backup and restore are not
 configured by this app and must be established before production use.
 
+### Authentik staff identity provider
+
+Authentik is the self-hosted OIDC provider for Nør staff (D-09). It runs in
+the `home` namespace with a dedicated Longhorn-backed PostgreSQL database. The
+private `HTTPRoute` uses `auth.<cloudflare_domain>` on `envoy-internal`, matching
+the VPN-only Nør staging pattern; do not add an `envoy-external` route.
+
+The chart is pinned to `2026.11.1` and follows the
+[official Kubernetes install guidance](https://docs.goauthentik.io/install-config/install/kubernetes/);
+its bundled PostgreSQL chart is disabled. The chart's outpost service account
+and RBAC are disabled, and server/worker pods do not mount Kubernetes API
+tokens.
+
+Before rendering, add the following block under the existing top-level
+`bootstrap_apps:` mapping in the local, git-ignored `bootstrap-apps.yaml`, or
+provide the corresponding protected variables
+`AUTHENTIK_SECRET_KEY` and `AUTHENTIK_POSTGRES_PASSWORD` to the bootstrap
+pipeline. Generate independent values locally, for example with
+`openssl rand -hex 32`, and mark both as secret variables:
+
+```yaml
+authentik:
+  chart_version: "2026.11.1"
+  secret_key: "<random Authentik signing/encryption key>"
+  postgres:
+    password: "<independent URL-safe PostgreSQL password>"
+```
+
+`task configure -y` renders the shared Authentik/PostgreSQL Secret through
+SOPS. Verify the generated Secret is encrypted before
+committing rendered manifests. Finish Authentik's initial owner setup and
+enable MFA over the VPN. This deployment template does not register the Nør
+OIDC client or connect the Nør app yet. Do not use it for production staff
+accounts until B-17 backs up and restores this database.
+
 ### Nør mock staging
 
 The Nør first-release UI can be staged privately at
