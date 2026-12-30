@@ -31,7 +31,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/enicky/nor-platform-web@sha256:12cf2d9b128e22375be7e3792d321a897c487544a3f733a0e93b925d8b0fe7ea
+          image: ghcr.io/enicky/nor-platform-web@sha256:327b415696ed60444e00ce84e90c883f23e3550588bef286e41d3f39e0c9726d
           imagePullPolicy: IfNotPresent
           env:
             - name: AUTH_URL
