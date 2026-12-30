@@ -33,6 +33,20 @@ spec:
         - name: web
           image: ghcr.io/enicky/nor-platform-web@#{ bootstrap_apps.nor_staging.web_digest }#
           imagePullPolicy: IfNotPresent
+          env:
+            - name: AUTH_URL
+              value: "https://nor-staging.#{ cloudflare_domain }#"
+            - name: AUTH_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: nor-staging-auth
+                  key: AUTH_SECRET
+            - name: AUTH_TRUST_HOST
+              value: "true"
+            - name: AUTHENTIK_ISSUER
+              value: "https://auth.#{ cloudflare_domain }#/application/o/nor-platform-admin/"
+            - name: AUTHENTIK_CLIENT_ID
+              value: nor-platform-admin
           ports:
             - name: http
               containerPort: 3000

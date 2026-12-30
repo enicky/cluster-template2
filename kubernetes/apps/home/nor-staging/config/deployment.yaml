@@ -33,6 +33,20 @@ spec:
         - name: web
           image: ghcr.io/enicky/nor-platform-web@sha256:327b415696ed60444e00ce84e90c883f23e3550588bef286e41d3f39e0c9726d
           imagePullPolicy: IfNotPresent
+          env:
+            - name: AUTH_URL
+              value: "https://nor-staging.gitlab.be"
+            - name: AUTH_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: nor-staging-auth
+                  key: AUTH_SECRET
+            - name: AUTH_TRUST_HOST
+              value: "true"
+            - name: AUTHENTIK_ISSUER
+              value: "https://auth.gitlab.be/application/o/nor-platform-admin/"
+            - name: AUTHENTIK_CLIENT_ID
+              value: nor-platform-admin
           ports:
             - name: http
               containerPort: 3000

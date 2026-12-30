@@ -67,6 +67,7 @@ bootstrap_apps:
 
   nor_staging:
     web_digest: "{{ NOR_STAGING_WEB_DIGEST }}"
+    auth_secret: "{{ NOR_STAGING_AUTH_SECRET }}"  # Will be encrypted by SOPS
     ghcr:
       username: "{{ NOR_STAGING_GHCR_USERNAME }}"
       read_token: "{{ NOR_STAGING_GHCR_READ_TOKEN }}"  # Will be encrypted by SOPS
