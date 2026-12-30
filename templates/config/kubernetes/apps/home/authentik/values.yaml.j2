@@ -1,0 +1,42 @@
+---
+fullnameOverride: authentik
+
+global:
+  nodeSelector:
+    kubernetes.io/arch: arm64
+
+authentik:
+  existingSecret:
+    secretName: authentik-secrets
+  error_reporting:
+    enabled: false
+
+serviceAccount:
+  create: false
+
+postgresql:
+  enabled: false
+
+server:
+  replicas: 1
+  serviceAccountName: default
+  automountServiceAccountToken: false
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+
+worker:
+  replicas: 1
+  serviceAccountName: default
+  automountServiceAccountToken: false
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
