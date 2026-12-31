@@ -34,7 +34,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: api
-          image: ghcr.io/enicky/nor-platform-api@sha256:fe21a338c4130c3473975afe6712787f648ccaa35f12baf5beb6c80ade4c6e89
+          image: ghcr.io/enicky/nor-platform-api@sha256:8924654a26c1aad0d716a36f2441bde33374609ad8455dbd9979f5e56ed1295f
           imagePullPolicy: IfNotPresent
           env:
             - name: PORT

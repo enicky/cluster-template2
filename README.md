@@ -272,18 +272,22 @@ it for production staff accounts until B-17 backs up and restores this database.
 
 The Nør staging UI is available at
 `https://nor-staging.<cloudflare_domain>` through `envoy-external` and the
-Cloudflare Tunnel. It is a staging site, not the public storefront, and still
-uses mock catalogue data. The user verified the Authentik OIDC sign-in and
-return to `/workshop` on 2026-12-30. Cloudflare Access coverage has not been
+Cloudflare Tunnel. It is a staging site, not the public storefront; the public
+shop reads the PostgreSQL catalogue, while products remain unavailable until
+published with active EUR variants. The user verified the Authentik OIDC sign-in
+and return to `/workshop` on 2026-12-30. Cloudflare Access coverage has not been
 independently verified; do not connect real customer data or enable sales.
 
 The app deployment source is under
 `templates/config/kubernetes/apps/home/nor-staging/`, with its Argo CD
 application at `templates/config/kubernetes/argo/apps/home/nor-staging.yaml.j2`.
 The Deployment template supplies the OIDC issuer/client ID, SOPS-managed
-`AUTH_SECRET` and the server-only API assertion secret. The current v0.2.0 web
-image is Authentik-enabled. The public client uses PKCE and does not require an
-Authentik client secret.
+`AUTH_SECRET` and the server-only API assertion secret. Release `v0.4.0`
+(source commit `43fda6e`) publishes the web image at
+`sha256:cdeb4d5439c2a75764f0f669006d35ce35d857fc3a313a96f779939bb6a026cb`
+and the API image at
+`sha256:8924654a26c1aad0d716a36f2441bde33374609ad8455dbd9979f5e56ed1295f`.
+The public client uses PKCE and does not require an Authentik client secret.
 
 Before rendering, add the following block to the local, git-ignored
 `bootstrap-apps.yaml`, or supply the corresponding variables to the protected
@@ -293,10 +297,12 @@ and `NOR_STAGING_GHCR_READ_TOKEN`. Generate
 `AUTH_SECRET` independently with `openssl rand -hex 32`; it encrypts the
 Auth.js session cookie. Keep `NOR_API_AUTH_SECRET` at least 32 bytes and shared
 only between the web and API servers. Set `NOR_API_INTERNAL_URL` to the
-cluster-internal API base URL. Set the username to `enicky`, use the published
-ARM64 web digest, and use a separate GitHub classic PAT with **read-only
-`read:packages`** access for the private package. Mark the token as secret;
-never reuse the GHCR publishing token or commit the plaintext bootstrap file.
+cluster-internal API base URL; the web Deployment also uses it for
+`NOR_CATALOG_API_BASE_URL`, so server-side public catalogue reads go to the
+internal API. Set the username to `enicky`, use the published ARM64 web digest,
+and use a separate GitHub classic PAT with **read-only `read:packages`** access
+for the private package. Mark the token as secret; never reuse the GHCR
+publishing token or commit the plaintext bootstrap file.
 
 ```yaml
 nor_staging:
@@ -323,16 +329,16 @@ checksummed migrations before the API Deployment. The readiness wait handles
 initial synchronization timing between the separate Argo applications.
 The API runs as the restricted `nor_api` role; migrations use `nor_migration`.
 
-After the release pipeline publishes both ARM64 image digests, set
-`nor_api.image_digest` and fill the local, git-ignored `nor_api.postgres`
-passwords. Use independent strong passwords; the migration and runtime
-passwords should be lowercase hex so the generated PostgreSQL URLs need no
-escaping. The `nor_staging.api_internal_url` value should point to the internal
-Service URL above. Then run `task configure -y`, verify all generated SOPS
-Secrets are encrypted, review the generated Kubernetes output, and commit the
-template and generated files. Argo sync order is PostgreSQL, API/migration Job,
-then Nør staging. Do not run migrations from the hosted Azure agent or expose
-PostgreSQL outside the cluster.
+The v0.4.0 ARM64 image digests are published. The local, git-ignored
+`bootstrap-apps.yaml` pins those digests and supplies the existing
+`nor_api.postgres` passwords. Use independent strong passwords; the migration
+and runtime passwords should be lowercase hex so the generated PostgreSQL URLs
+need no escaping. The `nor_staging.api_internal_url` value points to the
+internal Service URL above. After changing local bootstrap values, run
+`task configure -y`, verify all generated SOPS Secrets are encrypted, review
+the generated Kubernetes output, and commit the template and generated files.
+Argo sync order is PostgreSQL, API/migration Job, then Nør staging. Do not run
+migrations from the hosted Azure agent or expose PostgreSQL outside the cluster.
 
 ### Nør API PostgreSQL backups
 
