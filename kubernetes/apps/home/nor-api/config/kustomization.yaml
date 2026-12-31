@@ -8,6 +8,10 @@ generators:
   - ./secret-generator.yaml
 
 resources:
+  - backup-cronjob.yaml
+  - backup-init-job.yaml
+  - backup-role-job.yaml
+  - backup-scripts.yaml
   - migration-job.yaml
   - service.yaml
   - deployment.yaml

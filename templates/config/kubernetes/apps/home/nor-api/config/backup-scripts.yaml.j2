@@ -1,0 +1,70 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nor-api-backup-scripts
+  namespace: home
+  annotations:
+    argocd.argoproj.io/sync-wave: '-2'
+data:
+  ensure-backup-role.sql: |
+    \set ON_ERROR_STOP on
+    \getenv backup_password NOR_API_BACKUP_DATABASE_PASSWORD
+
+    SELECT format(
+      CASE
+        WHEN EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nor_backup')
+          THEN 'ALTER ROLE nor_backup LOGIN PASSWORD %L'
+        ELSE 'CREATE ROLE nor_backup LOGIN PASSWORD %L'
+      END,
+      :'backup_password'
+    )
+    \gexec
+
+    ALTER ROLE nor_backup
+      WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT;
+    ALTER ROLE nor_backup SET default_transaction_read_only = on;
+
+    REVOKE ALL PRIVILEGES ON DATABASE nor FROM nor_backup;
+    GRANT CONNECT ON DATABASE nor TO nor_backup;
+    REVOKE ALL PRIVILEGES ON SCHEMA public FROM nor_backup;
+    GRANT USAGE ON SCHEMA public TO nor_backup;
+    REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM nor_backup;
+    GRANT SELECT ON ALL TABLES IN SCHEMA public TO nor_backup;
+    REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public FROM nor_backup;
+    GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO nor_backup;
+    ALTER DEFAULT PRIVILEGES FOR ROLE nor_migration IN SCHEMA public
+      REVOKE ALL ON TABLES FROM nor_backup;
+    ALTER DEFAULT PRIVILEGES FOR ROLE nor_migration IN SCHEMA public
+      GRANT SELECT ON TABLES TO nor_backup;
+    ALTER DEFAULT PRIVILEGES FOR ROLE nor_migration IN SCHEMA public
+      REVOKE ALL ON SEQUENCES FROM nor_backup;
+    ALTER DEFAULT PRIVILEGES FOR ROLE nor_migration IN SCHEMA public
+      GRANT SELECT ON SEQUENCES TO nor_backup;
+
+    DO $verify$
+    BEGIN
+      IF NOT has_database_privilege('nor_backup', 'nor', 'CONNECT')
+        OR NOT has_schema_privilege('nor_backup', 'public', 'USAGE')
+        OR NOT has_table_privilege('nor_backup', 'public.schema_migrations', 'SELECT')
+        OR has_table_privilege('nor_backup', 'public.schema_migrations', 'INSERT')
+        OR EXISTS (
+          SELECT 1
+          FROM pg_auth_members
+          WHERE member = 'nor_backup'::regrole
+        )
+      THEN
+        RAISE EXCEPTION 'nor_backup privilege validation failed.';
+      END IF;
+    END
+    $verify$;
+  notify-failure.sh: |
+    notify_backup_failure() {
+      component="$1"
+      if ! wget -q -T 10 -O /dev/null \
+        --header='Content-Type: application/json' \
+        --post-data="{\"component\":\"${component}\"}" \
+        "$HOME_ASSISTANT_WEBHOOK_URL" >/dev/null 2>&1; then
+        printf 'Backup alert delivery failed for %s.\n' "$component" >&2
+      fi
+    }

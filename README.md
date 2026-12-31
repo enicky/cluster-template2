@@ -334,6 +334,44 @@ template and generated files. Argo sync order is PostgreSQL, API/migration Job,
 then Nør staging. Do not run migrations from the hosted Azure agent or expose
 PostgreSQL outside the cluster.
 
+### Nør API PostgreSQL backups
+
+The `nor-api` Argo app installs a daily 02:30 UTC CronJob. It dumps the `nor`
+database through a dedicated read-only `nor_backup` role, then uses Restic
+0.20.0 to write an encrypted repository to the private Azure Blob `restic`
+container under `nor-api/`. Retention is 7 daily, 4 weekly and 12 monthly
+snapshots. A failed role setup, repository initialization or backup sends a
+persistent Home Assistant notification through a local-only webhook.
+
+The Argo-managed repository-init Job remains completed after its first
+success. It initializes only when Restic reports the repository is absent;
+credential or network errors fail visibly instead of creating a new repository.
+If the repository is later lost, the CronJob fails and alerts rather than
+silently starting a new recovery history.
+
+Before running `task configure -y`, fill the local, git-ignored
+`nor_api.backup.database_password`, `restic_password` and `azure_sas_token`
+values. Use an independent hex-encoded database password, a high-entropy
+Restic password, and a container-scoped SAS with read/add/create/write/delete/
+list permissions (`racwdl`); never put a storage-account key in the workload
+secret. Keep a separate copy of the Restic password in a password manager.
+The webhook URL is already local-only and is rendered into the encrypted SOPS
+Secret. Do not commit the plaintext bootstrap file.
+
+The job alerts on failed executions, not on a cluster outage or a schedule
+that never ran. Before connecting real customer data, verify a full restore
+from this repository, then repeat restore drills quarterly.
+
+The local bootstrap file has `nor_api.backup` fields for a read-only
+database-role password, Restic repository password, container SAS and webhook
+URL. Two independent 256-bit passwords were generated locally; the
+container-scoped HTTPS SAS has read/add/create/write/delete/list permissions
+(`racwdl`) and expires 2027-12-31. No storage-account key is in the workload
+secret. `task configure -y` has rendered and validated the resources, and the
+generated backup Secret is SOPS-encrypted. Before deployment, save a separate
+copy of the Restic password in your password manager. Never commit the
+plaintext bootstrap file.
+
 #### Full Tool Planner release workflow
 
 The application and cluster configuration are separate repositories. Merge

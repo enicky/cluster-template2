@@ -1,0 +1,113 @@
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nor-api-backup-init
+  namespace: home
+  labels:
+    app.kubernetes.io/name: nor-api-backup-init
+  annotations:
+    argocd.argoproj.io/sync-wave: '-1'
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: nor-api-backup-init
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: initialize-repository
+          image: docker.io/restic/restic@sha256:93999df80d4ac6cb148e82d2ef1fe6a81996f17ff535e772723538211b31555a
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -ec
+            - |
+              . /config/notify-failure.sh
+              notify_on_exit() {
+                status=$?
+                if [ "$status" -ne 0 ]; then
+                  notify_backup_failure restic-init
+                fi
+                exit "$status"
+              }
+              trap notify_on_exit EXIT
+
+              status=0
+              restic cat config >/dev/null 2>&1 || status=$?
+              if [ "$status" -eq 0 ]; then
+                echo "Restic repository already initialized."
+              elif [ "$status" -eq 10 ]; then
+                restic init
+              else
+                echo "Restic repository check failed with exit code $status." >&2
+                exit "$status"
+              fi
+          env:
+            - name: RESTIC_REPOSITORY
+              value: azure:restic:/nor-api
+            - name: RESTIC_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: nor-api-backup-secrets
+                  key: RESTIC_PASSWORD
+            - name: AZURE_ACCOUNT_NAME
+              value: norbkb9f02d1eba05
+            - name: AZURE_ACCOUNT_SAS
+              valueFrom:
+                secretKeyRef:
+                  name: nor-api-backup-secrets
+                  key: AZURE_ACCOUNT_SAS
+            - name: RESTIC_CACHE_DIR
+              value: /cache
+            - name: HOME
+              value: /tmp
+            - name: TMPDIR
+              value: /tmp
+            - name: HOME_ASSISTANT_WEBHOOK_URL
+              valueFrom:
+                secretKeyRef:
+                  name: nor-api-backup-secrets
+                  key: HOME_ASSISTANT_WEBHOOK_URL
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: cache
+              mountPath: /cache
+            - name: tmp
+              mountPath: /tmp
+            - name: scripts
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: cache
+          emptyDir:
+            sizeLimit: 1Gi
+        - name: tmp
+          emptyDir:
+            sizeLimit: 128Mi
+        - name: scripts
+          configMap:
+            name: nor-api-backup-scripts
