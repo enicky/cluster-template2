@@ -1,0 +1,101 @@
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nor-api-backup-role
+  namespace: home
+  labels:
+    app.kubernetes.io/name: nor-api-backup-role
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+    argocd.argoproj.io/sync-wave: '-1'
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 300
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: nor-api-backup-role
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: ensure-role
+          image: docker.io/library/postgres@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -ec
+            - |
+              . /config/notify-failure.sh
+              notify_on_exit() {
+                status=$?
+                if [ "$status" -ne 0 ]; then
+                  notify_backup_failure database-role
+                fi
+                exit "$status"
+              }
+              trap notify_on_exit EXIT
+              attempt=0
+              until pg_isready -q -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$PGDATABASE"; do
+                attempt=$((attempt + 1))
+                if [ "$attempt" -ge 60 ]; then
+                  echo "PostgreSQL did not become ready within 120 seconds." >&2
+                  exit 1
+                fi
+                sleep 2
+              done
+              psql --no-psqlrc --set=ON_ERROR_STOP=1 --file=/config/ensure-backup-role.sql
+          env:
+            - name: PGHOST
+              value: nor-api-postgres.home.svc.cluster.local
+            - name: PGPORT
+              value: "5432"
+            - name: PGUSER
+              value: postgres
+            - name: PGDATABASE
+              value: nor
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: nor-api-postgres-secrets
+                  key: POSTGRES_PASSWORD
+            - name: NOR_API_BACKUP_DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: nor-api-backup-secrets
+                  key: DATABASE_PASSWORD
+            - name: HOME_ASSISTANT_WEBHOOK_URL
+              valueFrom:
+                secretKeyRef:
+                  name: nor-api-backup-secrets
+                  key: HOME_ASSISTANT_WEBHOOK_URL
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: scripts
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: scripts
+          configMap:
+            name: nor-api-backup-scripts
