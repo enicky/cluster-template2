@@ -358,6 +358,16 @@ migration Job and backup exporter all use its pinned digest.
 The current media SAS credentials expire at 2028-01-01 09:11 UTC; rotate both
 before expiry.
 
+Release v0.6.0 was published by Azure DevOps release run 1536 from source
+commit `5a99cd08a1dd671b90b0ad3aa5af7c41e2dcfe8c`. The API image digest is
+`sha256:395343e486f2028c24ae566e9813465c3c175a164eaf0e9ffc7181460afa8a2e`.
+The private `nor-api-worker` Deployment runs `node dist/worker.js` from that
+same pinned API image; it has no Service or HTTPRoute and uses only the
+PostgreSQL runtime credentials. Argo sync wave 1 starts it after the API
+migration hook (wave -2) and API Deployment (wave 0). It processes
+catalogue-originated staff notifications only; Striide, email and customer
+request processing remain disabled pending their separate gates.
+
 ### Nør API PostgreSQL backups
 
 The `nor-api` Argo app installs a daily 02:30 UTC CronJob. It dumps the `nor`
