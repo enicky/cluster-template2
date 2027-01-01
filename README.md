@@ -329,25 +329,45 @@ checksummed migrations before the API Deployment. The readiness wait handles
 initial synchronization timing between the separate Argo applications.
 The API runs as the restricted `nor_api` role; migrations use `nor_migration`.
 
-The v0.4.0 ARM64 image digests are published. The local, git-ignored
-`bootstrap-apps.yaml` pins those digests and supplies the existing
-`nor_api.postgres` passwords. Use independent strong passwords; the migration
-and runtime passwords should be lowercase hex so the generated PostgreSQL URLs
-need no escaping. The `nor_staging.api_internal_url` value points to the
-internal Service URL above. After changing local bootstrap values, run
+The v0.5.0 ARM64 images were published from source commit
+`d21dbbc21bab8b99e14a4e5faa784877330c8cb8` by release pipeline run `1533`.
+The web digest is
+`sha256:c8a718ad559e65356e8981604757e379f653debad6c3540df10486a651e06d94`;
+the API digest is
+`sha256:5742c07b02b074d765e5eb21414130cf2392074bcd07f8438e0c5d84bcc5dc25`.
+The local, git-ignored `bootstrap-apps.yaml` pins these digests and supplies
+the existing `nor_api.postgres` passwords. Use independent strong passwords;
+the migration and runtime passwords should be lowercase hex so the generated
+PostgreSQL URLs need no escaping. The `nor_staging.api_internal_url` value
+points to the internal Service URL above. After changing local bootstrap values, run
 `task configure -y`, verify all generated SOPS Secrets are encrypted, review
 the generated Kubernetes output, and commit the template and generated files.
 Argo sync order is PostgreSQL, API/migration Job, then Nør staging. Do not run
 migrations from the hosted Azure agent or expose PostgreSQL outside the cluster.
+
+Product images use the private `nor-product-media` container in the same
+storage account as the Restic repository. The local bootstrap config has
+`nor_api.media.account_name`, `container`, `storage_sas_token` and
+`backup_sas_token` fields. Keep the API SAS scoped to read/create/write/delete
+(`rcwd`) and the exporter SAS scoped to read/list (`rl`); neither SAS is
+available to browsers. If a CI pipeline generates the bootstrap config, supply
+the protected `NOR_MEDIA_STORAGE_ACCOUNT_NAME`, `NOR_MEDIA_STORAGE_CONTAINER`,
+`NOR_MEDIA_STORAGE_SAS_TOKEN` and `NOR_MEDIA_BACKUP_SAS_TOKEN` variables.
+The exporter script ships in the v0.5.0 API image. The API Deployment,
+migration Job and backup exporter all use its pinned digest.
+The current media SAS credentials expire at 2028-01-01 09:11 UTC; rotate both
+before expiry.
 
 ### Nør API PostgreSQL backups
 
 The `nor-api` Argo app installs a daily 02:30 UTC CronJob. It dumps the `nor`
 database through a dedicated read-only `nor_backup` role, then uses Restic
 0.20.0 to write an encrypted repository to the private Azure Blob `restic`
-container under `nor-api/`. Retention is 7 daily, 4 weekly and 12 monthly
-snapshots. A failed role setup, repository initialization or backup sends a
-persistent Home Assistant notification through a local-only webhook.
+container under `nor-api/`. The updated CronJob template also exports
+`nor-product-media` into each daily snapshot; retention remains 7 daily,
+4 weekly and 12 monthly snapshots. The Home Assistant notification identifies
+the failing database dump, media export, repository initialization or Restic
+backup step through the existing local-only webhook.
 
 The Argo-managed repository-init Job remains completed after its first
 success. It initializes only when Restic reports the repository is absent;
@@ -367,6 +387,13 @@ Secret. Do not commit the plaintext bootstrap file.
 The job alerts on failed executions, not on a cluster outage or a schedule
 that never ran. Before connecting real customer data, verify a full restore
 from this repository, then repeat restore drills quarterly.
+
+The media exporter stages up to 10 GiB in the Job's temporary volume. The media
+and Restic containers are separate, but both are in the same Standard LRS account:
+this protects against accidental media deletion, not loss or compromise of the
+account. Blob versioning and soft delete are disabled. Before accepting real
+customer photos, verify a successful scheduled export and restore the media
+into an isolated container; do not overwrite live blobs during the drill.
 
 The local bootstrap file has `nor_api.backup` fields for a read-only
 database-role password, Restic repository password, container SAS and webhook

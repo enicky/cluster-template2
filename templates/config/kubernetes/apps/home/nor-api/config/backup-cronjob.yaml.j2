@@ -112,6 +112,54 @@ spec:
                 - name: scripts
                   mountPath: /config
                   readOnly: true
+            - name: export-product-media
+              image: ghcr.io/enicky/nor-platform-api@#{ bootstrap_apps.nor_api.image_digest }#
+              imagePullPolicy: IfNotPresent
+              command:
+                - node
+                - dist/scripts/export-product-media.js
+              env:
+                - name: NOR_MEDIA_STORAGE_ACCOUNT_NAME
+                  value: "#{ bootstrap_apps.nor_api.media.account_name }#"
+                - name: NOR_MEDIA_STORAGE_CONTAINER
+                  value: "#{ bootstrap_apps.nor_api.media.container }#"
+                - name: NOR_MEDIA_BACKUP_SAS_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: nor-api-backup-secrets
+                      key: MEDIA_BACKUP_SAS_TOKEN
+                - name: NOR_MEDIA_EXPORT_DIR
+                  value: /backup/media
+                - name: HOME_ASSISTANT_WEBHOOK_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: nor-api-backup-secrets
+                      key: HOME_ASSISTANT_WEBHOOK_URL
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 128Mi
+                  ephemeral-storage: 1Gi
+                limits:
+                  cpu: 1000m
+                  memory: 1Gi
+                  ephemeral-storage: 12Gi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                runAsUser: 1000
+                runAsGroup: 1000
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: backup-data
+                  mountPath: /backup
+                - name: tmp
+                  mountPath: /tmp
+                - name: scripts
+                  mountPath: /config
+                  readOnly: true
           containers:
             - name: upload-backup
               image: docker.io/restic/restic@sha256:93999df80d4ac6cb148e82d2ef1fe6a81996f17ff535e772723538211b31555a
@@ -129,8 +177,8 @@ spec:
                     exit "$status"
                   }
                   trap notify_on_exit EXIT
-                  restic backup --host nor-api-postgres --tag nor-api /backup/nor.dump
-                  restic forget --tag nor-api --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune
+                  restic backup --host nor-api-postgres --tag nor-api /backup/nor.dump /backup/media
+                  restic forget --group-by host --tag nor-api --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune
               env:
                 - name: RESTIC_REPOSITORY
                   value: azure:restic:/nor-api
