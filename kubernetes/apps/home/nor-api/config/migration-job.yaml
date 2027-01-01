@@ -59,7 +59,7 @@ spec:
               drop: ["ALL"]
       containers:
         - name: migrate
-          image: ghcr.io/enicky/nor-platform-api@sha256:8924654a26c1aad0d716a36f2441bde33374609ad8455dbd9979f5e56ed1295f
+          image: ghcr.io/enicky/nor-platform-api@sha256:5742c07b02b074d765e5eb21414130cf2392074bcd07f8438e0c5d84bcc5dc25
           imagePullPolicy: IfNotPresent
           command: ["node", "database/migrate.mjs"]
           env:

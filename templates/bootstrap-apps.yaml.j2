@@ -85,6 +85,11 @@ bootstrap_apps:
       restic_password: "{{ NOR_API_BACKUP_RESTIC_PASSWORD }}"  # Restic repository encryption password
       azure_sas_token: "{{ NOR_API_BACKUP_AZURE_SAS_TOKEN }}"  # Container-scoped SAS; never use the account key
       home_assistant_webhook_url: "{{ NOR_API_BACKUP_HOME_ASSISTANT_WEBHOOK_URL }}"  # Encrypted by SOPS
+    media:
+      account_name: "{{ NOR_MEDIA_STORAGE_ACCOUNT_NAME | default('norbkb9f02d1eba05', true) }}"
+      container: "{{ NOR_MEDIA_STORAGE_CONTAINER | default('nor-product-media', true) }}"
+      storage_sas_token: "{{ NOR_MEDIA_STORAGE_SAS_TOKEN | default('', true) }}"  # Container-scoped; read/create/write/delete only
+      backup_sas_token: "{{ NOR_MEDIA_BACKUP_SAS_TOKEN | default('', true) }}"  # Container-scoped; read/list only
 
   authentik:
     chart_version: "2026.11.1"

@@ -56,6 +56,21 @@ spec:
                 secretKeyRef:
                   name: nor-api-secrets
                   key: NOR_API_AUTH_SECRET
+            - name: NOR_MEDIA_STORAGE_ACCOUNT_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: nor-api-secrets
+                  key: NOR_MEDIA_STORAGE_ACCOUNT_NAME
+            - name: NOR_MEDIA_STORAGE_CONTAINER
+              valueFrom:
+                secretKeyRef:
+                  name: nor-api-secrets
+                  key: NOR_MEDIA_STORAGE_CONTAINER
+            - name: NOR_MEDIA_STORAGE_SAS_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: nor-api-secrets
+                  key: NOR_MEDIA_STORAGE_SAS_TOKEN
           ports:
             - name: http
               containerPort: 3001
